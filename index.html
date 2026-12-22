@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b5b95">
+<title>韓文小日子｜從零開始，和 BTS 一起學韓文</title>
+<style>
+:root{
+  --purple:#6b5b95;--purple-dark:#51436f;--lavender:#eee9f7;--pink:#f6e8ed;
+  --cream:#fffaf5;--ink:#332f3b;--muted:#777181;--line:#ece7ef;--white:#fff;
+  --mint:#e8f2ed;--yellow:#fff3d8;--shadow:0 10px 30px rgba(66,48,91,.08);
+  --radius:20px
+}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8fc;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:var(--white);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 24px}
+.brand-mark{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#7c6aa9,#c6a8c8);display:grid;place-items:center;color:#fff;font-size:22px}
+.brand h1{font-size:17px;margin:0;line-height:1.25}.brand small{color:var(--muted);font-size:11px}
+.nav-label{font-size:11px;color:#aaa3b2;letter-spacing:1.5px;padding:14px 12px 6px}
+.nav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;color:#625c6d;display:flex;gap:11px;align-items:center;margin:2px 0}
+.nav button:hover,.nav button.active{background:var(--lavender);color:var(--purple-dark);font-weight:700}
+.nav .ico{width:22px;text-align:center;font-size:17px}
+.sidebar-note{margin:25px 4px 0;padding:15px;background:var(--cream);border-radius:16px;font-size:12px;color:var(--muted)}
+.main{min-width:0;padding:28px clamp(18px,4vw,54px) 60px;max-width:1440px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}
+.eyebrow{font-size:12px;color:var(--purple);font-weight:700;letter-spacing:1.5px}
+.page-title{font-size:clamp(25px,4vw,34px);margin:4px 0 2px;letter-spacing:-.5px}
+.subtitle{color:var(--muted);margin:0;font-size:14px}
+.top-actions{display:flex;gap:9px;align-items:center}
+.pill{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;font-size:12px;color:var(--muted)}
+.hero{background:linear-gradient(115deg,#eee8f7 0%,#f9edf1 58%,#fff6e9 100%);border-radius:26px;padding:clamp(22px,4vw,38px);display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center;box-shadow:var(--shadow);overflow:hidden}
+.hero h2{font-size:clamp(23px,3vw,34px);line-height:1.3;margin:8px 0 10px}
+.hero p{color:#655d70;max-width:560px;margin:0 0 18px}
+.hero-art{font-size:clamp(70px,10vw,120px);text-align:center;filter:drop-shadow(0 12px 12px #8c779933)}
+.btn{border:0;border-radius:12px;background:var(--purple);color:white;padding:11px 17px;font-weight:700}
+.btn:hover{background:var(--purple-dark)}
+.btn.secondary{background:white;color:var(--purple);border:1px solid #ddd4eb}
+.btn.small{padding:7px 12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 28px}
+.stat,.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 4px 16px rgba(50,40,65,.03)}
+.stat .num{font-size:25px;font-weight:800;color:var(--purple)}
+.stat small{display:block;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 13px}
+.section-head h3{margin:0;font-size:19px}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lesson-card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;transition:.2s;cursor:pointer}
+.lesson-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.lesson-icon{font-size:25px}.lesson-card h4{margin:8px 0 3px;font-size:16px}.lesson-card p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.progress-track{height:7px;background:#f0edf3;border-radius:10px;overflow:hidden}.progress-track span{display:block;height:100%;background:#9a88bb;border-radius:10px}
+.content-panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 4px 18px rgba(50,40,65,.03)}
+.hidden{display:none!important}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 14px;color:var(--muted);font-size:13px}
+.tab.active{background:var(--lavender);border-color:#ded4ed;color:var(--purple-dark);font-weight:700}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:460px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}
+th{font-size:12px;color:var(--muted);background:#fbf9fc}
+.korean{font-size:25px;font-weight:750;letter-spacing:1px}
+.roman{color:var(--muted);font-size:12px}
+.sound{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;color:var(--purple)}
+.flashcard{max-width:560px;margin:18px auto;text-align:center;padding:30px;border-radius:22px;background:linear-gradient(140deg,#f2edf9,#fff5f2);min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.flashcard .word{font-size:38px;font-weight:800;color:var(--purple-dark)}
+.flashcard .meaning{font-size:17px;margin-top:7px}
+.flashcard .hint{font-size:12px;color:var(--muted);margin-top:12px}
+.quiz-question{font-size:20px;font-weight:750;margin:12px 0 18px}
+.options{display:grid;gap:9px;max-width:620px}
+.option{padding:12px 14px;border:1px solid var(--line);background:white;border-radius:12px;text-align:left}
+.option:hover{border-color:#b8a8d3;background:#faf8fd}
+.option.correct{border-color:#73a88c;background:#eef8f1}.option.wrong{border-color:#d78c98;background:#fff1f2}
+.feedback{margin-top:14px;padding:12px;border-radius:12px;background:#f7f4fa;color:#5e566a}
+.phrase{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.phrase:last-child{border:0}
+.phrase h4{font-size:21px;margin:0 0 2px}.phrase p{margin:3px 0;color:var(--muted);font-size:13px}
+.tag{display:inline-block;padding:3px 8px;border-radius:99px;background:var(--pink);color:#986779;font-size:11px;margin-right:5px}
+.callout{background:var(--cream);border-radius:15px;padding:15px;color:#6d6370;font-size:13px;margin:14px 0}
+.song-card{padding:18px;border:1px solid var(--line);border-radius:17px;margin:12px 0;background:#fff}
+.song-card h4{margin:0 0 5px}.song-card p{margin:4px 0;color:var(--muted);font-size:13px}
+input[type=search]{border:1px solid var(--line);border-radius:12px;padding:10px 13px;width:min(100%,280px);outline-color:#b6a5d2}
+.footer{text-align:center;color:#aaa2b1;font-size:11px;margin-top:40px}
+.mobile-menu{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;left:-270px;width:250px;transition:left .25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.main{padding-top:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.hero{grid-template-columns:1fr}.hero-art{display:none}.stats{gap:8px}.stat{padding:12px}.stat .num{font-size:21px}.grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.top-actions .pill{display:none}.phrase{grid-template-columns:1fr auto}.page-title{font-size:25px}}
+
+.song-library{margin:18px 0}.song-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.song-toolbar input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+.song-filter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.song-filter button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px}
+.song-filter button.active{background:var(--lavender);border-color:#d8cdea;color:var(--purple-dark);font-weight:700}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:14px 0}
+.album-tile{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px;text-align:left;min-height:112px;box-shadow:0 5px 18px rgba(66,48,91,.04)}
+.album-tile.active{border:2px solid var(--purple);background:#faf8ff}.album-tile strong{display:block;color:var(--ink);font-size:14px;line-height:1.4}
+.album-tile small{display:block;color:var(--muted);margin-top:6px}
+.song-list{display:grid;gap:8px;margin:12px 0}.track-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.track-main{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:2px;color:var(--ink)}.track-main strong{display:block;font-size:14px}.track-main small{color:var(--muted)}
+.track-fav{border:1px solid #eadfeb;background:#fff8fb;color:#a85a83;border-radius:11px;padding:8px 11px;font-size:17px;min-width:42px}
+.track-fav.on{background:#fbe8f0;color:#c04479;border-color:#f0c7d8}.song-empty{padding:22px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.song-selection{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.song-count{font-size:12px;color:var(--muted)}
+@media(max-width:700px){.album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.track-row{padding:9px}.track-main strong{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">한</div><div><h1>韓文小日子</h1><small>HANGUL HARU · 每天一點韓文</small></div></div>
+  <nav class="nav">
+    <div class="nav-label">學習首頁</div>
+    <button class="active" data-page="home"><span class="ico">⌂</span>學習總覽</button>
+    <div class="nav-label">基礎韓文</div>
+    <button data-page="alphabet"><span class="ico">ㄱ</span>韓文字母</button>
+    <button data-page="vocab"><span class="ico">✿</span>生活單字</button>
+    <button data-page="grammar"><span class="ico">✎</span>基礎文法</button>
+    <button data-page="quiz"><span class="ico">✧</span>趣味闖關</button>
+    <div class="nav-label">BTS 韓文學習</div>
+    <button data-page="bts"><span class="ico">♡</span>BTS 名句專區</button>
+    <button data-page="songs"><span class="ico">♫</span>BTS 歌曲學習</button>
+    <button data-page="review"><span class="ico">↻</span>錯題與複習</button>
+  </nav>
+  <div class="sidebar-note">🌷 每天 10 分鐘，從認識韓文字母開始，慢慢聽懂喜歡的韓文。</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="btn secondary mobile-menu" id="menuBtn" aria-label="開啟選單">☰</button>
+      <div><div class="eyebrow">YOUR LITTLE KOREAN JOURNEY</div><h1 class="page-title" id="pageTitle">今天也來學一點韓文吧！</h1><p class="subtitle" id="pageSubtitle">從零開始，讓韓文慢慢成為日常。</p></div>
+    </div>
+    <div class="top-actions"><span class="pill">🌱 初學者課程</span><span class="pill" id="streakPill">已完成 0 課</span></div>
+  </header>
+
+  <section id="page-home" class="page">
+    <div class="hero">
+      <div><span class="tag">오늘의 한국어 · 今日韓文</span><h2>안녕하세요!<br>歡迎來到韓文小日子</h2><p>先從韓文字母、生活單字與簡單句型開始，再透過 BTS 演唱會、綜藝名句和歌曲主題，讓學習更有趣。</p><button class="btn" onclick="showPage('alphabet')">開始今天的學習 →</button></div>
+      <div class="hero-art">🌷📖</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="statLessons">0</div><small>完成課程</small></div>
+      <div class="stat"><div class="num" id="statWords">0</div><small>已學單字</small></div>
+      <div class="stat"><div class="num" id="statQuiz">0</div><small>答對題數</small></div>
+    </div>
+    <div class="section-head"><div><h3>學習路線</h3><p>按照順序練習，也可以自由選擇主題。</p></div></div>
+    <div class="grid">
+      <article class="lesson-card" onclick="showPage('alphabet')"><div class="lesson-icon">🔤</div><h4>01｜韓文字母</h4><p>認識母音、子音，練習拼讀韓文字。</p><div class="progress-track"><span style="width:20%"></span></div></article>
+      <article class="lesson-card" onclick="showPage('vocab')"><div class="lesson-icon">🌼</div><h4>02｜生活單字</h4><p>打招呼、日常生活與常見表達。</p><div class="progress-track"><span style="width:10%"></span></div></article>
+      <article class="lesson-card" onclick="showPage('grammar')"><div class="lesson-icon">📝</div><h4>03｜基礎文法</h4><p>從句子結構開始，建立表達能力。</p><div class="progress-track"><span style="width:10%"></span></div></article>
+      <article class="lesson-card" onclick="showPage('quiz')"><div class="lesson-icon">🎯</div><h4>04｜趣味闖關</h4><p>選擇題小測驗，答錯可加入複習。</p><div class="progress-track"><span style="width:0%"></span></div></article>
+      <article class="lesson-card" onclick="showPage('bts')"><div class="lesson-icon">💜</div><h4>05｜BTS 名句</h4><p>演唱會與綜藝節目常見韓文表達。</p><div class="progress-track"><span style="width:0%"></span></div></article>
+      <article class="lesson-card" onclick="showPage('songs')"><div class="lesson-icon">🎧</div><h4>06｜BTS 歌曲學習</h4><p>主題單字、常見句型與聽力練習。</p><div class="progress-track"><span style="width:0%"></span></div></article>
+    </div>
+    <div class="callout">💡 小提醒：點擊韓文旁的「🔊」可使用裝置的韓文語音朗讀。實際發音效果依手機是否支援韓文語音而定。</div>
+  </section>
+
+  <section id="page-alphabet" class="page hidden">
+    <div class="content-panel">
+      <h2>韓文字母入門</h2><p class="subtitle">第一週：先熟悉基本子音與母音，再練習組合成音節。</p>
+      <div class="tabs"><button class="tab active" data-tab="consonants">基本子音</button><button class="tab" data-tab="vowels">基本母音</button><button class="tab" data-tab="syllables">拼讀練習</button></div>
+      <div id="alphabetContent"></div>
+      <button class="btn" style="margin-top:18px" onclick="completeLesson('alphabet')">完成本課 ✓</button>
+    </div>
+  </section>
+
+  <section id="page-vocab" class="page hidden">
+    <div class="content-panel">
+      <h2>生活單字小教室</h2><p class="subtitle">先從最常用、最容易在日常聽到的韓文開始。</p>
+      <div class="tabs"><button class="tab active" data-vocab="all">全部</button><button class="tab" data-vocab="greeting">打招呼</button><button class="tab" data-vocab="daily">日常生活</button><button class="tab" data-vocab="feeling">情緒表達</button></div>
+      <div id="vocabList"></div>
+      <button class="btn" style="margin-top:18px" onclick="completeLesson('vocab')">完成本課 ✓</button>
+    </div>
+  </section>
+
+  <section id="page-grammar" class="page hidden">
+    <div class="content-panel">
+      <h2>基礎文法｜從句子開始</h2><p class="subtitle">初學階段先掌握禮貌體與簡單句型。</p>
+      <div class="song-card"><span class="tag">文法 01</span><h3>이에요 / 예요：是……</h3><p>用於名詞後，表達「是……」。名詞有收音通常用 이에요；沒有收音通常用 예요。</p><p class="korean">아미예요.</p><p>我是 ARMY。</p><button class="sound" onclick="speak('아미예요')">🔊 聽發音</button></div>
+      <div class="song-card"><span class="tag">文法 02</span><h3>은 / 는：主題助詞</h3><p>標示句子的主題。名詞有收音用 은，沒有收音用 는。</p><p class="korean">저는 학생이에요.</p><p>我是學生。</p><button class="sound" onclick="speak('저는 학생이에요')">🔊 聽發音</button></div>
+      <div class="song-card"><span class="tag">文法 03</span><h3>-고 싶어요：想要……</h3><p>接在動詞詞幹後，表達自己的願望。</p><p class="korean">한국어를 배우고 싶어요.</p><p>我想學韓文。</p><button class="sound" onclick="speak('한국어를 배우고 싶어요')">🔊 聽發音</button></div>
+      <div class="song-card"><span class="tag">文法 04</span><h3>정말 / 너무：真的／非常</h3><p>放在形容詞或動詞前，加強語氣。</p><p class="korean">정말 좋아해요.</p><p>我真的很喜歡。</p><button class="sound" onclick="speak('정말 좋아해요')">🔊 聽發音</button></div>
+      <button class="btn" onclick="completeLesson('grammar')">完成本課 ✓</button>
+    </div>
+  </section>
+
+  <section id="page-quiz" class="page hidden">
+    <div class="content-panel">
+      <h2>趣味闖關｜今天學會了嗎？</h2><p class="subtitle">每次隨機練習一題，答錯的題目會放進錯題複習。</p>
+      <div id="quizArea"></div>
+      <button class="btn secondary" id="nextQuiz" onclick="nextQuestion()" style="margin-top:18px">下一題 →</button>
+    </div>
+  </section>
+
+  <section id="page-bts" class="page hidden">
+    <div class="content-panel">
+      <h2>💜 BTS 韓文名句專區</h2><p class="subtitle">從演唱會、粉絲互動與節目常見表達學韓文。每句附中文翻譯與單字拆解。</p>
+      <div class="callout">說明：以下是短句學習素材與常見粉絲用語；節目／演唱會的逐字內容可能因場次、字幕或翻譯版本而異。點擊喇叭可聽裝置語音示範。</div>
+      <div id="btsPhrases"></div>
+      <button class="btn" onclick="completeLesson('bts')">完成本課 ✓</button>
+    </div>
+  </section>
+
+  <section id="page-songs" class="page hidden">
+    <div class="content-panel">
+      <h2>🎧 BTS 歌曲學習專區</h2>
+      <p class="subtitle">依專輯探索 BTS 歌曲，收藏喜愛曲目，再進入韓文學習。</p>
+      <div class="callout">📌 歌曲名稱與專輯分類供個人學習整理；本區不提供完整歌詞或逐字歌詞翻譯。原有八首歌曲保留單字、原創例句、文法、聽力及測驗。</div>
+      <div class="song-library">
+        <div class="song-filter" id="songViewTabs"><button class="active" data-view="albums" onclick="setSongView('albums')">專輯選取</button><button data-view="all" onclick="setSongView('all')">全部歌曲</button><button data-view="favorites" onclick="setSongView('favorites')">♡ 我的最愛</button></div>
+        <div class="song-toolbar"><input id="songSearch" type="search" placeholder="搜尋歌曲或專輯名稱…" oninput="renderSongLibrary()"><span class="song-count" id="favoriteCount"></span></div>
+        <div id="albumGrid" class="album-grid"></div><div id="trackHeading" class="song-selection"></div><div id="trackList" class="song-list"></div>
+      </div><div id="songLesson"></div>
+      <div class="song-card">
+        <h3>📝 我的歌曲學習筆記</h3>
+        <textarea id="songNote" rows="3" style="display:block;width:100%;margin:8px 0 14px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit" placeholder="記下歌名、聽到的單字或想查的句子……"></textarea>
+        <button class="btn" onclick="saveSongNote()">儲存筆記</button> <span id="noteSaved" class="subtitle"></span>
+      </div>
+      <button class="btn secondary" onclick="completeLesson('songs')">完成本課 ✓</button>
+    </div>
+  </section>
+
+  <section id="page-review" class="page hidden">
+    <div class="content-panel">
+      <h2>錯題與複習</h2><p class="subtitle">答錯的題目會自動收錄在這裡，可以重新練習。</p>
+      <div id="reviewList"></div>
+      <button class="btn secondary" onclick="clearReview()">清除錯題紀錄</button>
+    </div>
+  </section>
+  <div class="footer">韓文小日子 HANGUL HARU · 오늘도 조금씩, 천천히 💜<br>學習紀錄儲存在目前裝置的瀏覽器中。</div>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const storeKey='hangulHaruProgress_v1';
+let state={completed:[],correct:0,words:0,wrong:[],songNote:''};
+try{state={...state,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(e){}
+function save(){localStorage.setItem(storeKey,JSON.stringify(state));updateStats()}
+function updateStats(){
+ $('#statLessons').textContent=state.completed.length;
+ $('#statWords').textContent=state.words;
+ $('#statQuiz').textContent=state.correct;
+ $('#streakPill').textContent=`已完成 ${state.completed.length} 課`;
+}
+const pageInfo={
+ home:['今天也來學一點韓文吧！','從零開始，讓韓文慢慢成為日常。'],
+ alphabet:['韓文字母','先認識子音、母音，再練習拼讀。'],
+ vocab:['生活單字','把每天會用到的韓文收進口袋。'],
+ grammar:['基礎文法','從簡單句型開始，慢慢說出完整句子。'],
+ quiz:['趣味闖關','用小測驗檢查自己的學習成果。'],
+ bts:['BTS 韓文名句專區','把喜歡的舞台與節目，變成韓文學習素材。'],
+ songs:['BTS 專輯收藏室','依專輯探索歌曲、收藏最愛並學習韓文。'],
+ review:['錯題與複習','把不熟悉的內容再練習一次。']
+};
+function showPage(name){
+ $$('.page').forEach(p=>p.classList.add('hidden'));
+ $('#page-'+name).classList.remove('hidden');
+ $$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ $('#pageTitle').textContent=pageInfo[name][0];$('#pageSubtitle').textContent=pageInfo[name][1];
+ $('#sidebar').classList.remove('open');
+ if(name==='quiz')renderQuiz();if(name==='review')renderReview();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+function completeLesson(id){if(!state.completed.includes(id))state.completed.push(id);save();alert('太棒了！已記錄完成這一課 💜');}
+function speak(text){
+ if(!('speechSynthesis'in window)){alert('目前瀏覽器不支援語音朗讀，請改用支援語音的瀏覽器。');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.82;speechSynthesis.speak(u);
+}
+const consonants=[['ㄱ','g/k','기역','介於 g 與 k 的音'],['ㄴ','n','니은','接近 n'],['ㄷ','d/t','디귿','介於 d 與 t'],['ㄹ','r/l','리을','依位置接近 r 或 l'],['ㅁ','m','미음','接近 m'],['ㅂ','b/p','비읍','介於 b 與 p'],['ㅅ','s','시옷','接近 s'],['ㅇ','ng／不發音','이응','音節開頭不發音，尾音為 ng'],['ㅈ','j','지읒','接近 j'],['ㅊ','ch','치읓','送氣音 ch'],['ㅋ','k','키읔','送氣 k'],['ㅌ','t','티읕','送氣 t'],['ㅍ','p','피읖','送氣 p'],['ㅎ','h','히읗','接近 h']];
+const vowels=[['ㅏ','a','아'],['ㅑ','ya','야'],['ㅓ','eo','어'],['ㅕ','yeo','여'],['ㅗ','o','오'],['ㅛ','yo','요'],['ㅜ','u','우'],['ㅠ','yu','유'],['ㅡ','eu','으'],['ㅣ','i','이']];
+function renderAlphabet(tab='consonants'){
+ $$('.tabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ let html='';
+ if(tab==='consonants'||tab==='vowels'){
+ const data=tab==='consonants'?consonants:vowels;
+ html=`<div class="table-wrap"><table><thead><tr><th>字母</th><th>羅馬拼音提示</th><th>名稱／例音</th><th>練習</th></tr></thead><tbody>${data.map(x=>`<tr><td class="korean">${x[0]}</td><td>${x[1]}</td><td>${x[2]} ${x[3]||''}</td><td><button class="sound" onclick="speak('${x[2]}')">🔊</button></td></tr>`).join('')}</tbody></table></div>`;
+ }else{
+ html=`<div class="callout">韓文字音節通常以「初聲子音＋中聲母音」組成；有些音節還會有收尾子音（받침）。</div><div class="grid">${[['가','ga','ㄱ＋ㅏ'],['나','na','ㄴ＋ㅏ'],['다','da','ㄷ＋ㅏ'],['마','ma','ㅁ＋ㅏ'],['바','ba','ㅂ＋ㅏ'],['아','a','ㅇ＋ㅏ']].map(x=>`<div class="lesson-card" style="text-align:center"><div class="korean">${x[0]}</div><div>${x[1]}</div><small>${x[2]}</small><br><button class="sound" onclick="speak('${x[0]}')">🔊 聽發音</button></div>`).join('')}</div>`;
+ }
+ $('#alphabetContent').innerHTML=html;
+}
+$$('.tabs .tab[data-tab]').forEach(b=>b.addEventListener('click',()=>renderAlphabet(b.dataset.tab)));
+renderAlphabet();
+const vocab=[
+ ['안녕하세요','你好／您好','annyeonghaseyo','greeting'],['감사합니다','謝謝','gamsahamnida','greeting'],['죄송합니다','對不起','joesonghamnida','greeting'],['안녕히 가세요','再見（對要離開的人說）','annyeonghi gaseyo','greeting'],['네','是／好','ne','daily'],['아니요','不是／不用','aniyo','daily'],['물','水','mul','daily'],['밥','飯','bap','daily'],['친구','朋友','chingu','daily'],['사랑','愛','sarang','feeling'],['행복해요','很幸福','haengbokhaeyo','feeling'],['보고 싶어요','想念／想見','bogo sipeoyo','feeling'],['좋아요','很好／喜歡','joayo','feeling']];
+function renderVocab(filter='all'){
+ const data=vocab.filter(v=>filter==='all'||v[3]===filter);
+ $('#vocabList').innerHTML=data.map(v=>`<div class="phrase"><div><h4>${v[0]}</h4><p>${v[1]} · ${v[2]}</p></div><button class="sound" onclick="speak('${v[0]}')">🔊</button></div>`).join('');
+}
+renderVocab();
+$$('[data-vocab]').forEach(b=>b.addEventListener('click',()=>{$$('[data-vocab]').forEach(x=>x.classList.toggle('active',x===b));renderVocab(b.dataset.vocab)}));
+const phrases=[
+ {who:'Jin｜粉絲互動語境',ko:'여러분을 만나 정말 다행입니다.',zh:'真的很慶幸能見到大家。',words:'여러분＝大家；만나다＝見面；정말＝真的；다행이다＝幸運、值得慶幸',tag:'演唱會／粉絲互動'},
+ {who:'V｜ARMY 粉絲用語',ko:'보라해',zh:'紫愛你／我會一直愛你（BTS 與 ARMY 的代表性用語）',words:'보라＝紫色；사랑해＝我愛你。此詞是結合紫色意象的粉絲用語。',tag:'粉絲文化'},
+ {who:'SUGA｜情緒表達句型',ko:'너무 무서웠어요.',zh:'那時候真的很害怕。',words:'너무＝非常；무섭다＝害怕；-었어요＝過去式禮貌表達',tag:'綜藝／日常表達'},
+ {who:'Jimin｜趣味口型挑戰',ko:'라지모라라',zh:'趣味口型挑戰中的發音練習字串；需搭配原片語境辨認。',words:'這類口型遊戲重點是聽辨音節，不宜直接當作標準詞彙背誦。',tag:'綜藝遊戲'},
+ {who:'常見舞台表達',ko:'여러분, 보고 싶었어요!',zh:'大家，我很想念你們！',words:'여러분＝大家；보고 싶다＝想念；-었어요＝過去式',tag:'演唱會'},
+ {who:'常見粉絲互動',ko:'오늘 와 줘서 고마워요.',zh:'謝謝你們今天來。',words:'오늘＝今天；와 주다＝特地來；고마워요＝謝謝',tag:'演唱會'},
+ {who:'常見應援表達',ko:'우리 함께해요.',zh:'我們一起吧／讓我們一起。',words:'우리＝我們；함께＝一起；하다＝做',tag:'粉絲互動'},
+ {who:'常見日常表達',ko:'정말 행복했어요.',zh:'真的很幸福。',words:'정말＝真的；행복하다＝幸福；-했어요＝過去式',tag:'綜藝／日常表達'},
+ {who:'常見舞台表達',ko:'사랑해요, 아미!',zh:'我愛你們，ARMY！',words:'사랑하다＝愛；-해요＝禮貌口語；아미＝ARMY',tag:'演唱會'}
+];
+$('#btsPhrases').innerHTML=phrases.map(p=>`<div class="phrase"><div><span class="tag">${p.tag}</span><small style="color:var(--muted)">${p.who}</small><h4>${p.ko}</h4><p><strong>中文：</strong>${p.zh}</p><p><strong>單字拆解：</strong>${p.words}</p></div><button class="sound" onclick="speak('${p.ko.replace(/'/g,"\\'")}')">🔊</button></div>`).join('');
+const questions=[
+ {q:'「안녕하세요」是什麼意思？',a:['謝謝','你好／您好','再見','對不起'],c:1,why:'안녕하세요 是最常見的禮貌打招呼方式。'},
+ {q:'「감사합니다」代表什麼？',a:['謝謝','沒關係','想念你','晚安'],c:0,why:'감사합니다 是正式、禮貌的「謝謝」。'},
+ {q:'「사랑」的意思是？',a:['朋友','夢想','愛','時間'],c:2,why:'사랑 是「愛」。'},
+ {q:'「보고 싶어요」最接近哪個意思？',a:['我想吃','我想念你／想見你','我知道了','我很累'],c:1,why:'보다 是看；보고 싶다 可表達想見、想念。'},
+ {q:'「함께」的意思是？',a:['一起','現在','明天','非常'],c:0,why:'함께 意思是「一起」。'},
+ {q:'「보라해」和 BTS 粉絲文化中的哪個顏色有關？',a:['紅色','黃色','紫色','藍色'],c:2,why:'보라해 是與紫色意象連結的粉絲用語。'},
+ {q:'「너무」通常表示？',a:['非常／太','但是','所以','因為'],c:0,why:'너무 常用來加強語氣，表示非常或太。'}
+];
+let currentQ=null,answered=false;
+function renderQuiz(){
+ currentQ=questions[Math.floor(Math.random()*questions.length)];answered=false;
+ $('#quizArea').innerHTML=`<div class="pill">韓文小測驗 · 單選題</div><div class="quiz-question">${currentQ.q}</div><div class="options">${currentQ.a.map((a,i)=>`<button class="option" onclick="answerQuiz(${i},this)">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div><div id="quizFeedback"></div>`;
+}
+function answerQuiz(i,btn){
+ if(answered)return;answered=true;
+ const buttons=$$('.option');buttons[currentQ.c].classList.add('correct');
+ if(i===currentQ.c){state.correct++;$('#quizFeedback').innerHTML=`<div class="feedback">🎉 答對了！${currentQ.why}</div>`}
+ else{btn.classList.add('wrong');state.wrong.unshift({q:currentQ.q,answer:currentQ.a[currentQ.c],why:currentQ.why});state.wrong=state.wrong.slice(0,30);$('#quizFeedback').innerHTML=`<div class="feedback">再記一次：正確答案是「${currentQ.a[currentQ.c]}」。${currentQ.why}</div>`}
+ save();
+}
+function nextQuestion(){renderQuiz()}
+function renderReview(){
+ const el=$('#reviewList');
+ if(!state.wrong.length){el.innerHTML='<div class="callout">🌷 目前沒有錯題，繼續保持！完成闖關後，答錯的題目會出現在這裡。</div>';return}
+ el.innerHTML=state.wrong.map((w,i)=>`<div class="song-card"><strong>${i+1}. ${w.q}</strong><p>正確答案：${w.answer}</p><small>${w.why}</small></div>`).join('');
+}
+function clearReview(){if(confirm('確定清除所有錯題紀錄嗎？')){state.wrong=[];save();renderReview()}}
+const songLessons=[
+ {id:'dynamite',title:'Dynamite',artist:'BTS',theme:'明亮、自信、享受當下',words:[['빛','光','名詞'],['밤','夜晚','名詞'],['춤추다','跳舞','動詞'],['즐기다','享受','動詞'],['오늘','今天','名詞／副詞']],lines:[
+  {ko:'오늘은 정말 빛나요.',zh:'今天真的閃閃發亮。',grammar:'오늘은＝今天＋主題助詞 은；정말＝真的；빛나요＝빛나다（發光）的禮貌現在式。',focus:'-아요／-어요：日常禮貌語尾。'},
+  {ko:'우리 함께 춤춰요.',zh:'我們一起跳舞吧。',grammar:'우리＝我們；함께＝一起；춤춰요＝춤추다（跳舞）的禮貌提議／現在式語境。',focus:'動詞＋아요／어요：可用於日常邀請或描述。'},
+  {ko:'이 순간을 즐겨요.',zh:'享受這個瞬間。',grammar:'이＝這個；순간을＝瞬間＋受詞助詞 을；즐겨요＝즐기다（享受）的禮貌現在式。',focus:'受詞助詞 을／를：標示動作作用的對象。'}],quiz:{q:'「함께」最接近哪個意思？',a:['一起','突然','已經','明天'],c:0,why:'함께 表示「一起、共同」。'}},
+ {id:'springday',title:'Spring Day',artist:'BTS',theme:'思念、等待與重逢',words:[['봄','春天','名詞'],['기다리다','等待','動詞'],['그립다','想念','形容詞'],['눈','雪／眼睛','名詞（依語境）'],['다시','再次','副詞']],lines:[
+  {ko:'봄이 다시 와요.',zh:'春天再次到來。',grammar:'봄이＝春天＋主格助詞 이；다시＝再次；와요＝오다（來）的禮貌現在式。',focus:'主格助詞 이／가：標示句子的主語。'},
+  {ko:'친구를 기다리고 있어요.',zh:'我正在等朋友。',grammar:'친구를＝朋友＋受詞助詞 를；기다리고 있어요＝기다리다＋-고 있다，表示正在進行。',focus:'動詞＋고 있어요：表示正在做某事。'},
+  {ko:'정말 보고 싶어요.',zh:'真的很想念／很想見你。',grammar:'정말＝真的；보다（看／見）＋고 싶어요＝想做某事；보고 싶어요 常用來表達想見、想念。',focus:'動詞＋고 싶어요：想要做某事。'}],quiz:{q:'「기다리고 있어요」表達什麼？',a:['正在等待','已經離開','想要睡覺','正在跳舞'],c:0,why:'-고 있어요 接在動詞後，表示動作正在進行。'}},
+ {id:'life',title:'Life Goes On',artist:'BTS',theme:'生活繼續、日常與陪伴',words:[['삶','人生／生活','名詞'],['계속','繼續','副詞'],['괜찮다','沒關係／還好','形容詞'],['하루','一天','名詞'],['지나가다','過去、流逝','動詞']],lines:[
+  {ko:'하루가 지나가요.',zh:'一天又過去了。',grammar:'하루가＝一天＋主格助詞 가；지나가요＝지나가다（流逝、過去）的禮貌現在式。',focus:'가다 類動詞可與其他動詞結合，表達動作延續或方向。'},
+  {ko:'괜찮아요, 천천히 해요.',zh:'沒關係，慢慢來。',grammar:'괜찮아요＝沒關係／還好；천천히＝慢慢地；해요＝하다（做）的禮貌現在式。',focus:'-게／副詞：천천히 是「慢慢地」，修飾動作。'},
+  {ko:'우리의 일상은 계속돼요.',zh:'我們的日常仍持續著。',grammar:'우리의＝我們的；일상은＝日常＋主題助詞 은；계속돼요＝계속되다（持續）的禮貌現在式。',focus:'은／는：提出主題或形成對比。'}],quiz:{q:'「계속」的意思是？',a:['繼續','突然','安靜','一起'],c:0,why:'계속 是「繼續、持續」的副詞。'}},
+ {id:'butter',title:'Butter',artist:'BTS',theme:'魅力、俐落與輕快表達',words:[['부드럽다','柔軟、滑順','形容詞'],['매력','魅力','名詞'],['미소','微笑','名詞'],['빠르다','快','形容詞'],['자신감','自信','名詞']],lines:[
+  {ko:'미소가 정말 예뻐요.',zh:'笑容真的很漂亮。',grammar:'미소가＝微笑＋主格助詞 가；정말＝真的；예뻐요＝예쁘다（漂亮）的禮貌現在式。',focus:'形容詞＋아요／어요：描述人事物的狀態。'},
+  {ko:'자신감을 가져요.',zh:'拿出自信／要有自信。',grammar:'자신감을＝自信＋受詞助詞 을；가져요＝가지다（擁有、帶著）的禮貌現在式。',focus:'을／를：받침 有無會影響助詞選擇。'},
+  {ko:'오늘은 기분이 좋아요.',zh:'今天心情很好。',grammar:'오늘은＝今天＋主題助詞 은；기분이＝心情＋主格助詞 이；좋아요＝좋다（好）的禮貌現在式。',focus:'기분이 좋다：韓文常用「心情好」的搭配。'}],quiz:{q:'「자신감」是什麼意思？',a:['自信','回憶','季節','約定'],c:0,why:'자신감 是「自信、自信心」。'}},
+ {id:'zero',title:'00:00 (Zero O’Clock)',artist:'BTS',theme:'重新開始、安慰與新的日子',words:[['자정','午夜','名詞'],['새롭다','新的','形容詞'],['시작','開始','名詞'],['내일','明天','名詞／副詞'],['웃다','笑','動詞']],lines:[
+  {ko:'오늘은 새로운 시작이에요.',zh:'今天是新的開始。',grammar:'오늘은＝今天＋主題助詞 은；새로운＝새롭다（新的）的冠形詞形；시작이에요＝是開始。',focus:'名詞＋이에요／예요：表示「是……」。'},
+  {ko:'내일은 더 나아질 거예요.',zh:'明天會變得更好。',grammar:'내일은＝明天＋主題助詞 은；더＝更；나아질 거예요＝나아지다（變好）＋未來推測 표현 -ㄹ 거예요。',focus:'動詞／形容詞＋(으)ㄹ 거예요：表示未來或推測。'},
+  {ko:'다시 웃을 수 있어요.',zh:'可以再次微笑。',grammar:'다시＝再次；웃을 수 있어요＝웃다（笑）＋-(으)ㄹ 수 있다，表示有能力／可以做某事。',focus:'動詞＋(으)ㄹ 수 있어요：表示「能夠……」。'}],quiz:{q:'「-(으)ㄹ 거예요」常用來表達什麼？',a:['未來或推測','過去經驗','正在進行','禁止命令'],c:0,why:'-(으)ㄹ 거예요 常用於表達未來計畫或推測。'}},
+ {id:'epiphany',title:'Epiphany',artist:'Jin',theme:'自我認同、珍惜自己',words:[['나 자신','我自己','名詞'],['소중하다','珍貴','形容詞'],['사랑하다','愛','動詞'],['깨닫다','領悟','動詞'],['진짜','真的','副詞／名詞']],lines:[
+  {ko:'나 자신을 사랑해요.',zh:'我愛我自己。',grammar:'나 자신을＝我自己＋受詞助詞 을；사랑해요＝사랑하다（愛）的禮貌現在式。',focus:'재귀 의미의 나 자신：加強「自己本人」的語氣。'},
+  {ko:'나는 소중한 사람이에요.',zh:'我是珍貴的人。',grammar:'나는＝我＋主題助詞 는；소중한＝소중하다（珍貴）的冠形詞形；사람이에요＝是人。',focus:'形容詞＋(으)ㄴ＋名詞：形容詞修飾名詞。'},
+  {ko:'이제 그걸 깨달았어요.',zh:'現在我明白了那件事。',grammar:'이제＝現在；그걸＝그것을（那件事）的縮寫；깨달았어요＝깨닫다 的過去式。',focus:'았／었어요：規則與不規則動詞的過去式語尾。'}],quiz:{q:'「소중하다」的意思是？',a:['珍貴','疲倦','快速','寂寞'],c:0,why:'소중하다 表示珍貴、重要、值得珍惜。'}},
+ {id:'who',title:'Who',artist:'Jimin',theme:'尋找、疑問與情感',words:[['누구','誰','疑問代名詞'],['찾다','尋找','動詞'],['마음','心、心意','名詞'],['어디','哪裡','疑問詞'],['기억하다','記得','動詞']],lines:[
+  {ko:'누구를 찾고 있어요?',zh:'你正在找誰？',grammar:'누구를＝誰＋受詞助詞 를；찾고 있어요＝찾다＋-고 있다，表示正在尋找。',focus:'누구：詢問人物；搭配 를 時作為受詞。'},
+  {ko:'마음이 어디에 있어요?',zh:'心在哪裡呢？',grammar:'마음이＝心＋主格助詞 이；어디에＝在哪裡（地點助詞 에）；있어요＝在、存在。',focus:'地點名詞＋에 있다：表示人或物所在的位置。'},
+  {ko:'아직 기억하고 있어요.',zh:'我仍然記得。',grammar:'아직＝仍然；기억하고 있어요＝기억하다（記得）＋-고 있다，表示持續保持某狀態。',focus:'아직：表示事情尚未結束或狀態仍持續。'}],quiz:{q:'「누구」是用來詢問什麼？',a:['人物','地點','時間','原因'],c:0,why:'누구 的意思是「誰」，用來詢問人物。'}},
+ {id:'myyou',title:'My You',artist:'Jung Kook',theme:'感謝、陪伴與珍惜',words:[['너','你','代名詞'],['곁','身邊','名詞'],['고맙다','感謝','形容詞／表達'],['함께','一起','副詞'],['소중하다','珍貴','形容詞']],lines:[
+  {ko:'네가 곁에 있어 줘서 고마워요.',zh:'謝謝你陪在我身邊。',grammar:'네가＝你＋主格助詞 가；곁에＝身邊＋地點助詞 에；있어 줘서＝在＋주다（為我做）＋原因連接語尾 서；고마워요＝謝謝。',focus:'動詞＋아／어 주다：表示為對方或說話者做某事。'},
+  {ko:'함께한 시간이 소중해요.',zh:'一起度過的時光很珍貴。',grammar:'함께한＝함께하다（一起度過／一起做）的過去冠形詞形；시간이＝時間＋主格助詞 이；소중해요＝珍貴。',focus:'動詞＋(으)ㄴ＋名詞：修飾名詞，表示已完成的動作。'},
+  {ko:'언제나 기억할게요.',zh:'我會一直記得。',grammar:'언제나＝總是、永遠；기억할게요＝기억하다＋-ㄹ게요，表示說話者的意志或承諾。',focus:'動詞＋(으)ㄹ게요：表達自己的意願、承諾。'}],quiz:{q:'「곁에」最接近哪個意思？',a:['在身邊','在遠方','昨天','以後'],c:0,why:'곁 是身旁、身邊；에 是表示位置的助詞。'}}
+];
+
+const btsAlbums=[{"id": "album0", "title": "ARIRANG", "year": "2026", "type": "第五張正規專輯", "tracks": ["Body to Body", "Hooligan", "Aliens", "FYA", "2.0", "No. 29", "SWIM", "Merry Go Round", "NORMAL", "Like Animals", "they don't know ’bout us", "One More Night", "Please", "Into the Sun"]}, {"id": "album1", "title": "PROOF", "year": "2022", "type": "選集專輯", "tracks": ["Born Singer", "No More Dream", "N.O", "Boy In Luv", "Danger", "I NEED U", "RUN", "Burning Up (FIRE)", "Blood Sweat & Tears", "Spring Day", "DNA", "FAKE LOVE", "IDOL", "Boy With Luv (feat. Halsey)", "ON", "Dynamite", "Life Goes On", "Butter", "Yet To Come (The Most Beautiful Moment)", "Run BTS", "Intro : Persona", "Stay", "Moon", "Jamais Vu", "Trivia 轉 : Seesaw", "BTS Cypher PT.3 : KILLER", "Outro : Ego", "Her", "Filter", "Friends", "Singularity", "00:00 (Zero O’Clock)", "Euphoria", "Dimple", "Jump (Demo Ver.)", "Young Love", "Boy In Luv (Demo Ver.)", "Quotation Mark", "I NEED U (Demo Ver.)", "Boyz with Fun (Demo Ver.)", "Tony Montana (with JIMIN)", "Young Forever (RM Demo Ver.)", "Spring Day (V Demo Ver.)", "DNA (j-hope Demo Ver.)", "Epiphany (JIN Demo Ver.)", "Seesaw (Demo Ver.)", "Still With You (Acapella)", "For Youth"]}, {"id": "album2", "title": "BE", "year": "2020", "type": "特別專輯", "tracks": ["Life Goes On", "Fly To My Room", "Blue & Grey", "Skit", "Telepathy", "Dis-ease", "Stay", "Dynamite"]}, {"id": "album3", "title": "MAP OF THE SOUL : 7", "year": "2020", "type": "第四張正規專輯", "tracks": ["Intro : Persona", "Boy With Luv (feat. Halsey)", "Make It Right", "Jamais Vu", "Dionysus", "Interlude : Shadow", "Black Swan", "Filter", "My Time", "Louder than bombs", "ON", "UGH!", "00:00 (Zero O’Clock)", "Inner Child", "Friends", "Moon", "Respect", "We are Bulletproof : the Eternal", "Outro : Ego", "ON (feat. Sia)"]}, {"id": "album4", "title": "MAP OF THE SOUL : PERSONA", "year": "2019", "type": "第六張迷你專輯", "tracks": ["Intro : Persona", "Boy With Luv (feat. Halsey)", "Mikrokosmos", "Make It Right", "HOME", "Jamais Vu", "Dionysus"]}, {"id": "album5", "title": "LOVE YOURSELF 結 ’ANSWER’", "year": "2018", "type": "合輯／改版專輯", "tracks": ["Euphoria", "Trivia 起 : Just Dance", "Serendipity (Full Length Edition)", "DNA", "Dimple", "Trivia 承 : Love", "Her", "Singularity", "FAKE LOVE", "The Truth Untold", "Trivia 轉 : Seesaw", "Tear", "Epiphany", "I’m Fine", "IDOL", "Answer : Love Myself", "Magic Shop", "Best Of Me", "Airplane pt.2", "Go Go", "Anpanman", "MIC Drop"]}, {"id": "album6", "title": "LOVE YOURSELF 轉 ’TEAR’", "year": "2018", "type": "第三張正規專輯", "tracks": ["Intro : Singularity", "FAKE LOVE", "The Truth Untold", "134340", "Paradise", "Love Maze", "Magic Shop", "Airplane pt.2", "Anpanman", "So What", "Outro : Tear"]}, {"id": "album7", "title": "LOVE YOURSELF 承 ’HER’", "year": "2017", "type": "第五張迷你專輯", "tracks": ["Intro : Serendipity", "DNA", "Best Of Me", "Dimple", "Pied Piper", "Skit : Billboard Music Awards Speech", "MIC Drop", "Go Go", "Outro : Her"]}, {"id": "album8", "title": "WINGS", "year": "2016", "type": "第二張正規專輯", "tracks": ["Intro : Boy Meets Evil", "Blood Sweat & Tears", "Begin", "Lie", "Stigma", "First Love", "Reflection", "Mama", "Awake", "Lost", "BTS Cypher 4", "Am I Wrong", "21st Century Girl", "2! 3!", "Interlude : Wings"]}, {"id": "album9", "title": "YOU NEVER WALK ALONE", "year": "2017", "type": "改版專輯", "tracks": ["Not Today", "Spring Day", "Outro : Wings", "A Supplementary Story : You Never Walk Alone"]}, {"id": "album10", "title": "THE MOST BEAUTIFUL MOMENT IN LIFE : YOUNG FOREVER", "year": "2016", "type": "特別／改版專輯", "tracks": ["Intro : The Most Beautiful Moment in Life", "I NEED U", "Hold Me Tight", "Autumn Leaves", "Butterfly (Prologue Mix)", "RUN", "Ma City", "Silver Spoon", "DOPE", "Burning Up (FIRE)", "Save ME", "EPILOGUE : Young Forever", "Converse High", "Moving On", "Whalien 52", "Butterfly", "House of Cards", "Love Is Not Over", "I NEED U (Urban Mix)", "I NEED U (Remix)", "RUN (Ballad Mix)", "RUN (Alternative Mix)", "Butterfly (Alternative Mix)"]}, {"id": "album11", "title": "THE MOST BEAUTIFUL MOMENT IN LIFE PT.2", "year": "2015", "type": "第四張迷你專輯", "tracks": ["INTRO : Never Mind", "RUN", "Butterfly", "Whalien 52", "Ma City", "Silver Spoon", "SKIT : One Night in a Strange City", "Autumn Leaves", "OUTRO : House of Cards"]}, {"id": "album12", "title": "THE MOST BEAUTIFUL MOMENT IN LIFE PT.1", "year": "2015", "type": "第三張迷你專輯", "tracks": ["Intro : The Most Beautiful Moment in Life", "I NEED U", "Hold Me Tight", "SKIT : Expectation!", "DOPE", "Boyz with Fun", "Converse High", "Moving On", "Outro : Love Is Not Over"]}, {"id": "album13", "title": "DARK & WILD", "year": "2014", "type": "第一張正規專輯", "tracks": ["Intro : What Am I To You", "Danger", "War of Hormone", "Hip Hop Phile", "Let Me Know", "Rain", "BTS Cypher PT.3 : KILLER", "Interlude : What Are You Doing Now", "Could You Turn off Your Cell Phone", "Embarrassed", "24/7=Heaven", "Look Here", "So 4 more", "Outro : Do You Think It Makes Sense?"]}, {"id": "album14", "title": "SKOOL LUV AFFAIR", "year": "2014", "type": "第二張迷你專輯", "tracks": ["Intro : Skool Luv Affair", "Boy In Luv", "Skit : Soulmate", "Where You From", "Just One Day", "Tomorrow", "BTS Cypher PT.2 : Triptych", "Spine Breaker", "Jump", "Outro : Propose"]}, {"id": "album15", "title": "O!RUL8,2?", "year": "2013", "type": "第一張迷你專輯", "tracks": ["INTRO : O!RUL8,2?", "N.O", "We On", "Skit : R U Happy Now?", "If I Ruled The World", "Coffee", "BTS Cypher PT.1", "Attack on Bangtan", "Paldogangsan", "OUTRO : LUV IN SKOOL"]}, {"id": "album16", "title": "2 COOL 4 SKOOL", "year": "2013", "type": "出道單曲專輯", "tracks": ["Intro : 2 COOL 4 SKOOL (feat. DJ Friz)", "We Are Bulletproof PT.2", "Skit : Circle Room Talk", "No More Dream", "Interlude", "Like", "Outro : Circle Room Cypher", "Skit : On The Start Line", "Path"]}, {"id": "album17", "title": "DIGITAL SINGLES & SPECIAL TRACKS", "year": "2019–2023", "type": "團體數位單曲／特別發行", "tracks": ["Dynamite", "Butter", "Permission to Dance", "Take Two", "The Planet", "My Universe (with Coldplay)", "Film Out", "Stay Gold", "Lights", "Your Eyes Tell", "Crystal Snow", "For You", "Don’t Leave Me", "Let Go"]}, {"id": "album18", "title": "JAPANESE ALBUM HIGHLIGHTS", "year": "2014–2020", "type": "日本專輯代表曲（精選）", "tracks": ["Wake Up", "The Stars", "For You", "Good Day", "Wishing on a Star", "Crystal Snow", "Don’t Leave Me", "Let Go", "Lights", "Your Eyes Tell", "Stay Gold", "Film Out"]}, {"id": "member-solo", "title": "MEMBER SOLO & FAN SONGS", "year": "各年份", "type": "成員個人作品／粉絲歌曲精選", "tracks": ["Epiphany (Jin)", "Who (Jimin)", "My You (Jung Kook)", "Still With You (Jung Kook)", "Promise (Jimin)", "Winter Bear (V)", "Sweet Night (V)", "The Astronaut (Jin)", "Seven (Jung Kook)", "Like Crazy (Jimin)", "MORE (j-hope)", "Wild Flower (RM feat. youjeen)"]}];
+let activeSong='dynamite',activeAlbum='album0',songView='albums',selectedTrack='Dynamite';
+state.favorites=Array.isArray(state.favorites)?state.favorites:[];
+function setSongView(view){songView=view;$$('#songViewTabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));renderSongLibrary();}
+function toggleFavorite(title){const i=state.favorites.indexOf(title);if(i>=0)state.favorites.splice(i,1);else state.favorites.push(title);save();renderSongLibrary();renderSongLesson();}
+function selectAlbum(id){activeAlbum=id;songView='albums';$$('#songViewTabs button').forEach(b=>b.classList.toggle('active',b.dataset.view==='albums'));renderSongLibrary();}
+function chooseTrack(title){selectedTrack=title;const s=songLessons.find(x=>x.title.toLowerCase()===title.toLowerCase()||(title==='00:00 (Zero O’Clock)'&&x.id==='zero')||(title==='Spring Day'&&x.id==='springday')||(title==='Life Goes On'&&x.id==='life'));if(s)activeSong=s.id;else activeSong='';renderSongLibrary();renderSongLesson();}
+function renderSongLibrary(){
+ const q=($('#songSearch')?.value||'').trim().toLowerCase();$('#favoriteCount').textContent=`♡ 已收藏 ${state.favorites.length} 首`;
+ let list=[];
+ if(songView==='favorites')list=state.favorites.map(t=>({title:t,album:'我的最愛'}));
+ else if(songView==='all')btsAlbums.forEach(a=>a.tracks.forEach(t=>list.push({title:t,album:a.title})));
+ else {const a=btsAlbums.find(x=>x.id===activeAlbum)||btsAlbums[0];list=a.tracks.map(t=>({title:t,album:a.title}));}
+ if(q)list=list.filter(x=>x.title.toLowerCase().includes(q)||x.album.toLowerCase().includes(q));
+ if(songView==='albums'){$('#albumGrid').style.display='grid';$('#albumGrid').innerHTML=btsAlbums.map(a=>`<button class="album-tile ${a.id===activeAlbum?'active':''}" onclick="selectAlbum('${a.id}')"><strong>${a.title}</strong><small>${a.year} · ${a.type}</small><small>${a.tracks.length} 首曲目</small></button>`).join('');}
+ else {$('#albumGrid').style.display='none';$('#albumGrid').innerHTML='';}
+ const a=btsAlbums.find(x=>x.id===activeAlbum);$('#trackHeading').innerHTML=`<strong>${songView==='favorites'?'♡ 我的最愛':songView==='all'?'全部歌曲':a.title}</strong><span class="song-count">${list.length} 首</span>`;
+ $('#trackList').innerHTML=list.length?list.map((x,i)=>`<div class="track-row"><button class="track-main" onclick='chooseTrack(${JSON.stringify(x.title)})'><strong>${String(i+1).padStart(2,'0')} · ${x.title}</strong><small>${x.album}</small></button><button class="track-fav ${state.favorites.includes(x.title)?'on':''}" title="${state.favorites.includes(x.title)?'取消最愛':'加入最愛'}" onclick='toggleFavorite(${JSON.stringify(x.title)})'>${state.favorites.includes(x.title)?'♥':'♡'}</button></div>`).join(''):'<div class="song-empty">沒有找到歌曲。試試其他關鍵字，或先到專輯選取畫面瀏覽。</div>';
+}
+function renderSongTabs(){renderSongLibrary();}
+function selectSong(id){activeSong=id;const s=songLessons.find(x=>x.id===id);if(s)selectedTrack=s.title;renderSongLesson();renderSongLibrary();}
+function renderSongLesson(){
+ const song=songLessons.find(x=>x.id===activeSong);
+ if(!song){const fav=state.favorites.includes(selectedTrack);$('#songLesson').innerHTML=`<div class="song-card"><div class="song-selection"><div><span class="tag">BTS 歌曲</span><h3>${selectedTrack}</h3><p class="subtitle">已加入歌曲收藏庫；這首歌的專屬韓文教材可逐首擴充。</p></div><button class="track-fav ${fav?'on':''}" onclick='toggleFavorite(${JSON.stringify(selectedTrack)})'>${fav?'♥ 已收藏':'♡ 加入最愛'}</button></div><div class="callout">原有八首課程提供單字、原創例句、文法、語音與小測驗；其他曲目目前先提供專輯分類與收藏功能。</div></div>`;return;}
+ const lines=song.lines.map((line,i)=>`<div class="song-card"><span class="tag">句子 ${i+1}</span><div class="korean">${line.ko}</div><p><strong>中文翻譯：</strong>${line.zh}</p><p><strong>文法拆解：</strong>${line.grammar}</p><p><strong>本句重點：</strong>${line.focus}</p><button class="sound" onclick="speak('${line.ko}')">🔊 慢速聽發音</button></div>`).join('');
+ const q=song.quiz,fav=state.favorites.includes(song.title);
+ $('#songLesson').innerHTML=`<div class="song-card"><div class="song-selection"><div><span class="tag">${song.artist}</span><h3>${song.title}</h3></div><button class="track-fav ${fav?'on':''}" onclick='toggleFavorite(${JSON.stringify(song.title)})'>${fav?'♥ 已收藏':'♡ 加入最愛'}</button></div><p><strong>歌曲主題：</strong>${song.theme}</p></div><h3>📚 核心單字</h3><div class="grid">${song.words.map(w=>`<div class="lesson-card"><div class="korean">${w[0]}</div><p>${w[1]}</p><small>${w[2]}</small><br><button class="sound" onclick="speak('${w[0]}')">🔊 發音</button></div>`).join('')}</div><h3 style="margin-top:24px">📖 逐句文法與中文翻譯</h3>${lines}<h3 style="margin-top:24px">🎧 聽力練習</h3><div class="callout">先播放歌曲，留意是否聽到本課單字。裝置語音示範不是 BTS 原音。</div><div class="song-card"><p><strong>聽力任務：</strong>聽完後，試著說出「${song.words[0][0]}」的意思，再按下方測驗確認。</p><button class="btn" onclick="speak('${song.lines[0].ko}')">🔊 播放練習句</button></div><h3 style="margin-top:24px">✏️ 歌曲理解小測驗</h3><div class="song-card"><div class="quiz-question">${q.q}</div><div class="options">${q.a.map((a,i)=>`<button class="option" onclick="answerSongQuiz(${i},this)">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div><div id="songQuizFeedback"></div></div>`;
+}
+function answerSongQuiz(i,btn){
+ const song=songLessons.find(x=>x.id===activeSong),q=song.quiz;
+ const box=$('#songQuizFeedback');if(box.dataset.done==='1')return;box.dataset.done='1';
+ const buttons=btn.parentElement.querySelectorAll('.option');buttons[q.c].classList.add('correct');
+ if(i===q.c){state.correct++;box.innerHTML=`<div class="feedback">🎉 答對了！${q.why}</div>`}
+ else{btn.classList.add('wrong');state.wrong.unshift({q:q.q,answer:q.a[q.c],why:q.why});state.wrong=state.wrong.slice(0,30);box.innerHTML=`<div class="feedback">再記一次：${q.why}</div>`}
+ save();
+}
+function saveSongNote(){state.songNote=$('#songNote').value;save();$('#noteSaved').textContent='已儲存 ✓'}
+$('#songNote').value=state.songNote||'';
+renderSongTabs();renderSongLesson();
+updateStats();
+</script>
+</body>
+</html>
